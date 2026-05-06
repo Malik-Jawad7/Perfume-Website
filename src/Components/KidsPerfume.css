@@ -1,0 +1,834 @@
+/* ========================================
+   KIDS' PERFUME PAGE CSS
+   Playful & Sweet Design
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --kid-primary: #4ecdc4;
+  --kid-primary-dark: #2a8a82;
+  --kid-primary-light: #7ddcd5;
+  --dark: #0a0a0a;
+  --dark-gray: #121212;
+  --light-gray: #1e1e1e;
+  --text: #e0e0e0;
+  --text-muted: #888888;
+  --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.children {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.kids-perfume-page {
+  padding-top: 80px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a2e2e 100%);
+}
+
+/* ========================================
+   LOADING SCREEN
+   ======================================== */
+.kids-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: #0a0a0a;
+}
+
+.kids-loading .spinner {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #1e1e1e;
+  border-top-color: var(--kid-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.kids-loading p {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.kids-hero {
+  position: relative;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.kids-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=1600&auto=format');
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.35);
+  transform: scale(1);
+  transition: transform 0.5s ease;
+}
+
+.kids-hero:hover .kids-hero-bg {
+  transform: scale(1.05);
+}
+
+.kids-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.75));
+  z-index: 1;
+}
+
+.kids-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kids-hero-badge {
+  color: var(--kid-primary);
+  font-size: 0.75rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.kids-hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ffffff, var(--kid-primary-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: 'Playfair Display', 'Georgia', serif;
+}
+
+.kids-hero-desc {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 30px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.kids-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--kid-primary), var(--kid-primary-dark));
+  border: none;
+  padding: 14px 42px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 50px;
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 5px 20px rgba(78, 205, 196, 0.3);
+}
+
+.kids-hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(78, 205, 196, 0.5);
+  gap: 16px;
+}
+
+.kids-hero-stats {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  z-index: 2;
+}
+
+.kids-stat {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  padding: 8px 20px;
+  border-radius: 40px;
+  border: 1px solid rgba(78, 205, 196, 0.2);
+}
+
+.kids-stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--kid-primary);
+}
+
+.kids-stat-label {
+  font-size: 0.65rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   MAIN CONTAINER
+   ======================================== */
+.kids-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 60px 5%;
+}
+
+/* ========================================
+   PRODUCTS MAIN
+   ======================================== */
+.kids-products-main {
+  width: 100%;
+}
+
+/* ========================================
+   PRODUCTS HEADER - CENTERED
+   ======================================== */
+.kids-products-header {
+  text-align: center;
+  margin-bottom: 50px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kids-products-header h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+  position: relative;
+  display: inline-block;
+  font-family: 'Playfair Display', 'Georgia', serif;
+  background: linear-gradient(135deg, #ffffff, var(--kid-primary-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kids-products-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--kid-primary), var(--kid-primary-light), var(--kid-primary));
+  border-radius: 2px;
+}
+
+.kids-products-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ========================================
+   PRODUCTS GRID
+   ======================================== */
+.kids-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.kids-product-card {
+  background: var(--dark-gray);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.kids-product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--kid-primary), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.kids-product-card:hover::before {
+  opacity: 1;
+}
+
+.kids-product-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--kid-primary);
+  box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.kids-product-media {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.kids-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.kids-product-card:hover .kids-product-media img {
+  transform: scale(1.08);
+}
+
+.kids-product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  z-index: 3;
+}
+
+.kids-product-badge.sale {
+  background: linear-gradient(135deg, #ff6b35, var(--kid-primary));
+  color: #fff;
+}
+
+.kids-quick-view {
+  position: absolute;
+  bottom: -40px;
+  left: 15px;
+  right: 15px;
+  background: var(--kid-primary);
+  border: none;
+  padding: 8px;
+  border-radius: 25px;
+  color: #0a0a0a;
+  font-weight: 600;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: bottom 0.3s ease;
+  opacity: 0.95;
+}
+
+.kids-quick-view:hover {
+  opacity: 1;
+}
+
+.kids-product-card:hover .kids-quick-view {
+  bottom: 15px;
+}
+
+.kids-product-info {
+  padding: 20px;
+}
+
+.kids-product-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--kid-primary);
+  font-family: 'Poppins', sans-serif;
+}
+
+.kids-product-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.kids-stars {
+  color: var(--kid-primary);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+
+.kids-rating-count {
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.kids-reviews {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+}
+
+.kids-product-pricing {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.kids-original-price {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.kids-sale-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--kid-primary);
+}
+
+.kids-age-badge {
+  display: inline-block;
+  background: rgba(78, 205, 196, 0.15);
+  color: var(--kid-primary);
+  font-size: 0.7rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin: 8px 0;
+  font-weight: 500;
+}
+
+.kids-add-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(78, 205, 196, 0.5);
+  color: var(--kid-primary);
+  padding: 10px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+.kids-add-btn:hover {
+  background: var(--kid-primary);
+  color: var(--dark);
+  border-color: var(--kid-primary);
+}
+
+/* ========================================
+   MODAL
+   ======================================== */
+.kids-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(15px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.kids-modal-dialog {
+  max-width: 900px;
+  width: 90%;
+  background: var(--dark-gray);
+  border-radius: 24px;
+  position: relative;
+  border: 1px solid var(--kid-primary);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kids-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: var(--transition);
+  z-index: 10;
+}
+
+.kids-modal-close:hover {
+  background: var(--kid-primary);
+  color: var(--dark);
+}
+
+.kids-modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  padding: 30px;
+}
+
+.kids-modal-gallery img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+.kids-modal-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kids-modal-category {
+  color: var(--kid-primary);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.kids-modal-details h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Playfair Display', 'Georgia', serif;
+}
+
+.kids-modal-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.kids-modal-pricing {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kids-modal-original {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.kids-modal-sale {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--kid-primary);
+}
+
+.kids-modal-desc {
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 0.85rem;
+}
+
+.kids-modal-notes,
+.kids-modal-age {
+  background: rgba(78, 205, 196, 0.08);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.kids-modal-notes h4,
+.kids-modal-age h4 {
+  color: var(--kid-primary);
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.kids-modal-notes p,
+.kids-modal-age p {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.kids-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.kids-modal-cart,
+.kids-modal-buy {
+  flex: 1;
+  padding: 12px;
+  border-radius: 35px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.kids-modal-cart {
+  background: transparent;
+  border: 1px solid var(--kid-primary);
+  color: var(--kid-primary);
+}
+
+.kids-modal-cart:hover {
+  background: var(--kid-primary);
+  color: var(--dark);
+}
+
+.kids-modal-buy {
+  background: linear-gradient(135deg, var(--kid-primary), var(--kid-primary-dark));
+  border: none;
+  color: #fff;
+}
+
+.kids-modal-buy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(78, 205, 196, 0.3);
+}
+
+/* ========================================
+   TOAST NOTIFICATION
+   ======================================== */
+.kids-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--kid-primary), var(--kid-primary-dark));
+  padding: 10px 24px;
+  border-radius: 40px;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 0.85rem;
+  z-index: 2000;
+  animation: slideUp 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 1024px) {
+  .kids-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .kids-hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .kids-hero-stats {
+    gap: 40px;
+  }
+  
+  .kids-products-header h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .kids-hero {
+    height: 550px;
+  }
+  
+  .kids-hero-title {
+    font-size: 2rem;
+  }
+  
+  .kids-hero-desc {
+    font-size: 0.9rem;
+  }
+  
+  .kids-hero-desc br {
+    display: none;
+  }
+  
+  .kids-hero-stats {
+    gap: 20px;
+  }
+  
+  .kids-stat {
+    padding: 5px 12px;
+  }
+  
+  .kids-stat-value {
+    font-size: 1rem;
+  }
+  
+  .kids-stat-label {
+    font-size: 0.55rem;
+  }
+  
+  .kids-products-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .kids-products-header h2::after {
+    width: 50px;
+    bottom: -12px;
+  }
+  
+  .kids-products-grid {
+    grid-template-columns: 1fr;
+    max-width: 350px;
+    margin: 0 auto;
+  }
+  
+  .kids-modal-body {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  
+  .kids-modal-details h2 {
+    font-size: 1.3rem;
+  }
+  
+  .kids-modal-sale {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .kids-hero-title {
+    font-size: 1.6rem;
+  }
+  
+  .kids-hero-badge {
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+  }
+  
+  .kids-hero-btn {
+    padding: 10px 30px;
+    font-size: 0.8rem;
+  }
+  
+  .kids-hero-stats {
+    gap: 12px;
+  }
+  
+  .kids-products-header h2 {
+    font-size: 1.3rem;
+  }
+  
+  .kids-products-header p {
+    font-size: 0.85rem;
+  }
+  
+  .kids-toast {
+    white-space: normal;
+    text-align: center;
+    max-width: 90%;
+    font-size: 0.8rem;
+  }
+}
+/* Make sure hero section has enough height */
+.kids-hero {
+  position: relative;
+  height: 530px; /* Increased height for better visibility */
+  min-height: 530px;
+}
+
+/* Stats positioning fix */
+.kids-hero-stats {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  z-index: 2;
+}
+
+.kids-stat {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 10px 25px;
+  border-radius: 50px;
+  border: 1px solid rgba(78, 205, 196, 0.3);
+  min-width: 120px;
+}
+
+.kids-stat-value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #4ecdc4;
+}
+
+.kids-stat-label {
+  font-size: 0.7rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Make sure hero content doesn't overlap stats */
+.kids-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+  margin-bottom: 80px; /* Add space for stats */
+}

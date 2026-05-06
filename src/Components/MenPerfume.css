@@ -1,0 +1,789 @@
+/* ========================================
+   MEN'S PERFUME PAGE CSS
+   Bold, Masculine & Modern Design
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.men-perfume-page {
+  padding-top: 80px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #0f1a2e 100%);
+}
+
+/* ========================================
+   LOADING SCREEN
+   ======================================== */
+.men-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: #0a0a0a;
+}
+
+.men-loading .spinner {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #1e1e1e;
+  border-top-color: #4a90d9;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.men-loading p {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.men-hero {
+  position: relative;
+  height: 530px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.men-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1541643600914-78b084683601?w=1600&auto=format');
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.4);
+  transform: scale(1);
+  transition: transform 0.5s ease;
+}
+
+.men-hero:hover .men-hero-bg {
+  transform: scale(1.05);
+}
+
+.men-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.8));
+  z-index: 1;
+}
+
+.men-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+  margin-bottom: 80px;
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.men-hero-badge {
+  color: #4a90d9;
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.men-hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ffffff, #4a90d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.men-hero-desc {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+/* Shop Collection Button - Fixed */
+.men-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #4a90d9, #2c6cb0);
+  border: none;
+  padding: 14px 42px;
+  min-width: 220px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 50px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  box-shadow: 0 5px 20px rgba(74, 144, 217, 0.3);
+  margin-top: 10px;
+}
+
+.men-hero-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px rgba(74, 144, 217, 0.5);
+  gap: 16px;
+  background: linear-gradient(135deg, #6ab0e8, #3a7bbd);
+}
+
+.men-hero-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.men-hero-btn:hover svg {
+  transform: translateX(5px);
+}
+
+/* Hero Stats */
+.men-hero-stats {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  z-index: 2;
+}
+
+.men-stat {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 10px 25px;
+  border-radius: 50px;
+  border: 1px solid rgba(74, 144, 217, 0.3);
+  min-width: 120px;
+}
+
+.men-stat-value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #4a90d9;
+}
+
+.men-stat-label {
+  font-size: 0.7rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   MAIN CONTAINER
+   ======================================== */
+.men-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 60px 5%;
+}
+
+/* ========================================
+   PRODUCTS MAIN
+   ======================================== */
+.men-products-main {
+  width: 100%;
+}
+
+/* ========================================
+   PRODUCTS HEADER - CENTERED
+   ======================================== */
+.men-products-header {
+  text-align: center;
+  margin-bottom: 50px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.men-products-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  color: #fff;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #ffffff, #4a90d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.men-products-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #4a90d9, #7ab8e8, #4a90d9);
+  border-radius: 2px;
+}
+
+.men-products-header p {
+  color: #aaa;
+  font-size: 1rem;
+  margin-top: 20px;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================
+   PRODUCTS GRID - 5 CARDS PER ROW
+   ======================================== */
+.men-products-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+}
+
+.men-product-card {
+  background: #121212;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.men-product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #4a90d9, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.men-product-card:hover::before {
+  opacity: 1;
+}
+
+.men-product-card:hover {
+  transform: translateY(-6px);
+  border-color: #4a90d9;
+  box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Product Media */
+.men-product-media {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.men-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.men-product-card:hover .men-product-media img {
+  transform: scale(1.08);
+}
+
+/* Sale Badge */
+.men-product-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  z-index: 3;
+}
+
+.men-product-badge.sale {
+  background: linear-gradient(135deg, #ff6b35, #4a90d9);
+  color: #fff;
+}
+
+/* Quick View Button */
+.men-quick-view {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(74, 144, 217, 0.95);
+  border: none;
+  padding: 10px;
+  color: #0a0a0a;
+  font-weight: 600;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(100%);
+  z-index: 3;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.men-product-card:hover .men-quick-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.men-quick-view:hover {
+  background: #4a90d9;
+}
+
+/* Product Info */
+.men-product-info {
+  padding: 15px;
+  background: #121212;
+  position: relative;
+  z-index: 1;
+}
+
+.men-product-info h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #4a90d9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+.men-product-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.men-stars {
+  color: #4a90d9;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+
+.men-rating-count {
+  color: #e0e0e0;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.men-reviews {
+  color: #666;
+  font-size: 0.65rem;
+}
+
+.men-product-pricing {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.men-original-price {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 0.7rem;
+}
+
+.men-sale-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #4a90d9;
+}
+
+/* Add to Cart Button */
+.men-add-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(74, 144, 217, 0.5);
+  color: #4a90d9;
+  padding: 8px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.men-add-btn:hover {
+  background: #4a90d9;
+  color: #0a0a0a;
+  border-color: #4a90d9;
+}
+
+/* ========================================
+   PRODUCT MODAL
+   ======================================== */
+.men-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(15px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.men-modal-dialog {
+  max-width: 900px;
+  width: 90%;
+  background: #121212;
+  border-radius: 24px;
+  position: relative;
+  border: 1px solid #4a90d9;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.men-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.men-modal-close:hover {
+  background: #4a90d9;
+  color: #0a0a0a;
+}
+
+.men-modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  padding: 30px;
+}
+
+.men-modal-gallery img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+.men-modal-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.men-modal-category {
+  color: #4a90d9;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.men-modal-details h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Playfair Display', 'Georgia', serif;
+}
+
+.men-modal-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.men-modal-pricing {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.men-modal-original {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.men-modal-sale {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4a90d9;
+}
+
+.men-modal-desc {
+  color: #e0e0e0;
+  line-height: 1.6;
+  font-size: 0.85rem;
+}
+
+.men-modal-notes {
+  background: rgba(74, 144, 217, 0.08);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.men-modal-notes h4 {
+  color: #4a90d9;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.men-modal-notes p {
+  color: #888;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.men-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.men-modal-cart,
+.men-modal-buy {
+  flex: 1;
+  padding: 12px;
+  border-radius: 35px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.men-modal-cart {
+  background: transparent;
+  border: 1px solid #4a90d9;
+  color: #4a90d9;
+}
+
+.men-modal-cart:hover {
+  background: #4a90d9;
+  color: #0a0a0a;
+}
+
+.men-modal-buy {
+  background: linear-gradient(135deg, #4a90d9, #2c6cb0);
+  border: none;
+  color: #fff;
+}
+
+.men-modal-buy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(74, 144, 217, 0.3);
+}
+
+/* ========================================
+   TOAST NOTIFICATION
+   ======================================== */
+.men-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #4a90d9, #2c6cb0);
+  padding: 10px 24px;
+  border-radius: 40px;
+  color: #0a0a0a;
+  font-weight: 600;
+  font-size: 0.85rem;
+  z-index: 2000;
+  animation: slideUp 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 1400px) {
+  .men-products-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .men-products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .men-hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .men-hero-stats {
+    gap: 40px;
+  }
+  
+  .men-products-header h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .men-hero {
+    height: 480px;
+  }
+  
+  .men-hero-title {
+    font-size: 2rem;
+  }
+  
+  .men-hero-desc {
+    font-size: 0.85rem;
+  }
+  
+  .men-hero-desc br {
+    display: none;
+  }
+  
+  .men-hero-stats {
+    gap: 20px;
+  }
+  
+  .men-stat {
+    padding: 5px 12px;
+  }
+  
+  .men-stat-value {
+    font-size: 1rem;
+  }
+  
+  .men-stat-label {
+    font-size: 0.55rem;
+  }
+  
+  .men-hero-btn {
+    min-width: 180px;
+    padding: 10px 30px;
+    font-size: 0.8rem;
+  }
+  
+  .men-products-header h2 {
+    font-size: 1.6rem;
+  }
+  
+  .men-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .men-modal-body {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  
+  .men-modal-details h2 {
+    font-size: 1.3rem;
+  }
+  
+  .men-modal-sale {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .men-hero-title {
+    font-size: 1.6rem;
+  }
+  
+  .men-hero-badge {
+    font-size: 0.6rem;
+  }
+  
+  .men-hero-stats {
+    gap: 12px;
+  }
+  
+  .men-hero-btn {
+    min-width: 150px;
+    padding: 8px 20px;
+    font-size: 0.75rem;
+  }
+  
+  .men-products-header h2 {
+    font-size: 1.3rem;
+  }
+  
+  .men-products-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  
+  .men-toast {
+    white-space: normal;
+    text-align: center;
+    max-width: 90%;
+    font-size: 0.8rem;
+  }
+}

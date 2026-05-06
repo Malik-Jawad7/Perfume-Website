@@ -1,0 +1,815 @@
+/* ========================================
+   WOMEN'S PERFUME PAGE CSS
+   Professional Design - Centered Heading
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.women-perfume-page {
+  padding-top: 80px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+}
+
+/* ========================================
+   LOADING SCREEN
+   ======================================== */
+.women-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: #0a0a0a;
+}
+
+.women-loading .spinner {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #1e1e1e;
+  border-top-color: #c6a43b;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.women-loading p {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.women-hero {
+  position: relative;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.women-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1600&auto=format');
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.4);
+  transform: scale(1);
+  transition: transform 0.5s ease;
+}
+
+.women-hero:hover .women-hero-bg {
+  transform: scale(1.05);
+}
+
+.women-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.75));
+  z-index: 1;
+}
+
+.women-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.women-hero-badge {
+  color: #c6a43b;
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.women-hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #ffffff, #e6c45e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.women-hero-desc {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.women-hero-stats {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  z-index: 2;
+}
+
+.women-stat {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  padding: 8px 20px;
+  border-radius: 40px;
+  border: 1px solid rgba(198, 164, 59, 0.2);
+}
+
+.women-stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #c6a43b;
+}
+
+.women-stat-label {
+  font-size: 0.65rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   MAIN CONTAINER
+   ======================================== */
+.women-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 60px 5%;
+}
+
+/* ========================================
+   PRODUCTS MAIN
+   ======================================== */
+.women-products-main {
+  width: 100%;
+}
+
+/* ========================================
+   PRODUCTS HEADER - CENTERED WITH GOOD FONT
+   ======================================== */
+.women-products-header {
+  text-align: center;
+  margin-bottom: 50px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.women-products-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  color: #fff;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #ffffff, #c6a43b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.women-products-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #c6a43b, #e6c45e, #c6a43b);
+  border-radius: 2px;
+}
+
+.women-products-header p {
+  color: #aaa;
+  font-size: 1rem;
+  margin-top: 20px;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================
+   PRODUCTS GRID - 5 CARDS PER ROW
+   ======================================== */
+.women-products-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+}
+
+.women-product-card {
+  background: #121212;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.women-product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #c6a43b, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.women-product-card:hover::before {
+  opacity: 1;
+}
+
+.women-product-card:hover {
+  transform: translateY(-6px);
+  border-color: #c6a43b;
+  box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Product Media - Image Container */
+.women-product-media {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.women-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.women-product-card:hover .women-product-media img {
+  transform: scale(1.08);
+}
+
+/* Sale Badge */
+.women-product-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  z-index: 3;
+}
+
+.women-product-badge.sale {
+  background: linear-gradient(135deg, #ff6b35, #c6a43b);
+  color: #fff;
+}
+
+/* Quick View Button - FIXED INSIDE CARD */
+.women-quick-view {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(198, 164, 59, 0.95);
+  border: none;
+  padding: 10px;
+  color: #0a0a0a;
+  font-weight: 600;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: translateY(100%);
+  z-index: 3;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.women-product-card:hover .women-quick-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.women-quick-view:hover {
+  background: #c6a43b;
+}
+
+/* Product Info */
+.women-product-info {
+  padding: 15px;
+  background: #121212;
+  position: relative;
+  z-index: 1;
+}
+
+.women-product-info h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #c6a43b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+.women-product-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.women-stars {
+  color: #c6a43b;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+
+.women-rating-count {
+  color: #e0e0e0;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.women-reviews {
+  color: #666;
+  font-size: 0.65rem;
+}
+
+.women-product-pricing {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.women-original-price {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 0.7rem;
+}
+
+.women-sale-price {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #c6a43b;
+}
+
+/* Add to Cart Button */
+.women-add-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(198, 164, 59, 0.5);
+  color: #c6a43b;
+  padding: 8px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.women-add-btn:hover {
+  background: #c6a43b;
+  color: #0a0a0a;
+  border-color: #c6a43b;
+}
+
+/* ========================================
+   PRODUCT MODAL
+   ======================================== */
+.women-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(15px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.women-modal-dialog {
+  max-width: 900px;
+  width: 90%;
+  background: #121212;
+  border-radius: 24px;
+  position: relative;
+  border: 1px solid #c6a43b;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.women-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.women-modal-close:hover {
+  background: #c6a43b;
+  color: #0a0a0a;
+}
+
+.women-modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  padding: 30px;
+}
+
+.women-modal-gallery img {
+  width: 100%;
+  border-radius: 16px;
+}
+
+.women-modal-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.women-modal-category {
+  color: #c6a43b;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.women-modal-details h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Playfair Display', 'Georgia', serif;
+}
+
+.women-modal-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #888;
+  font-size: 0.85rem;
+}
+
+.women-modal-pricing {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.women-modal-original {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.women-modal-sale {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #c6a43b;
+}
+
+.women-modal-desc {
+  color: #e0e0e0;
+  line-height: 1.6;
+  font-size: 0.85rem;
+}
+
+.women-modal-notes {
+  background: rgba(198, 164, 59, 0.08);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.women-modal-notes h4 {
+  color: #c6a43b;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.women-modal-notes p {
+  color: #888;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.women-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.women-modal-cart,
+.women-modal-buy {
+  flex: 1;
+  padding: 12px;
+  border-radius: 35px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.women-modal-cart {
+  background: transparent;
+  border: 1px solid #c6a43b;
+  color: #c6a43b;
+}
+
+.women-modal-cart:hover {
+  background: #c6a43b;
+  color: #0a0a0a;
+}
+
+.women-modal-buy {
+  background: linear-gradient(135deg, #c6a43b, #a07d2a);
+  border: none;
+  color: #fff;
+}
+
+.women-modal-buy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(198, 164, 59, 0.3);
+}
+
+/* ========================================
+   TOAST NOTIFICATION
+   ======================================== */
+.women-toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #c6a43b, #a07d2a);
+  padding: 10px 24px;
+  border-radius: 40px;
+  color: #0a0a0a;
+  font-weight: 600;
+  font-size: 0.85rem;
+  z-index: 2000;
+  animation: slideUp 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 1400px) {
+  .women-products-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .women-products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .women-hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .women-hero-stats {
+    gap: 40px;
+  }
+  
+  .women-products-header h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .women-hero {
+    height: 450px;
+  }
+  
+  .women-hero-title {
+    font-size: 2rem;
+  }
+  
+  .women-hero-desc {
+    font-size: 0.85rem;
+  }
+  
+  .women-hero-desc br {
+    display: none;
+  }
+  
+  .women-hero-stats {
+    gap: 20px;
+  }
+  
+  .women-stat {
+    padding: 5px 12px;
+  }
+  
+  .women-stat-value {
+    font-size: 1rem;
+  }
+  
+  .women-stat-label {
+    font-size: 0.55rem;
+  }
+  
+  .women-products-header h2 {
+    font-size: 1.6rem;
+  }
+  
+  .women-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .women-modal-body {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  
+  .women-modal-details h2 {
+    font-size: 1.3rem;
+  }
+  
+  .women-modal-sale {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .women-hero-title {
+    font-size: 1.6rem;
+  }
+  
+  .women-hero-badge {
+    font-size: 0.6rem;
+  }
+  
+  .women-hero-stats {
+    gap: 12px;
+  }
+  
+  .women-products-header h2 {
+    font-size: 1.3rem;
+  }
+  
+  .women-products-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  
+  .women-toast {
+    white-space: normal;
+    text-align: center;
+    max-width: 90%;
+    font-size: 0.8rem;
+  }
+}
+/* Fix for Women Hero Section */
+.women-hero {
+  position: relative;
+  height: 530px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.women-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+  margin-bottom: 80px;
+  animation: fadeUp 0.8s ease;
+}
+
+/* Shop Collection Button */
+.women-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #c6a43b, #a07d2a);
+  border: none;
+  padding: 14px 42px;
+  min-width: 220px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 50px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  box-shadow: 0 5px 20px rgba(198, 164, 59, 0.3);
+  margin-top: 10px;
+}
+
+.women-hero-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px rgba(198, 164, 59, 0.5);
+  gap: 16px;
+}
+
+.women-hero-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.women-hero-btn:hover svg {
+  transform: translateX(5px);
+}
+
+/* Stats positioning */
+.women-hero-stats {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  z-index: 2;
+}
+
+.women-stat {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 10px 25px;
+  border-radius: 50px;
+  border: 1px solid rgba(198, 164, 59, 0.3);
+  min-width: 120px;
+}
